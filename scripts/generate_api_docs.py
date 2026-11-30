@@ -34,7 +34,7 @@ def parse_file(path: Path):
         for m in METHOD.finditer(class_source):
             absolute = class_body_start + m.start()
             # Read only the immediately preceding documentation/attribute block.
-            prior = source[max(cm.end(), absolute-1800):absolute]
+            prior = source[max(class_body_start, absolute-1800):absolute]
             lines = prior.splitlines()
             block_lines = []
             for line in reversed(lines):
