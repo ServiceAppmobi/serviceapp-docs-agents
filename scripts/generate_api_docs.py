@@ -18,7 +18,7 @@ def parse_file(path: Path):
     if cm: controller = cm.group(1)
     found=[]
     for m in METHOD.finditer(text):
-        prefix=text[max(0,m.start()-900):m.start()]
+        prefix=text[max(0,m.start()-900):m.start()]\n        # Avoid attributing a preceding action to this method when its body is nearby.\n        last_body_end=prefix.rfind("}")\n        if last_body_end >= 0: prefix=prefix[last_body_end+1:]
         attrs=list(ATTR.finditer(prefix))
         http=[a for a in attrs if a.group("attr").lower() in VERBS]
         routes=[a for a in attrs if a.group("attr").lower()=="route"]
