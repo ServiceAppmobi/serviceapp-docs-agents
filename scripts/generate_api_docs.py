@@ -29,7 +29,7 @@ def parse_file(path: Path):
     found = []
     for class_start, class_body_start, controller, class_end in contexts:
         class_source = source[class_body_start:class_end]
-        prefix_match = re.search(r"\[RoutePrefix\(\s*\"([^\"]+)\"\s*\)\]", source[max(0, cm.start()-1200):cm.start()], re.I)
+        prefix_match = re.search(r"\[RoutePrefix\(\s*\"([^\"]+)\"\s*\)\]", source[max(0, class_start-1200):class_start], re.I)
         prefix = prefix_match.group(1).strip("/") if prefix_match else ""
         for m in METHOD.finditer(class_source):
             absolute = class_body_start + m.start()
