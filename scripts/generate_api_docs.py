@@ -31,7 +31,7 @@ def parse_file(path: Path):
         prefix_match = re.search(r"\[RoutePrefix\(\s*\"([^\"]+)\"\s*\)\]", source[max(0, cm.start()-1200):cm.start()], re.I)
         prefix = prefix_match.group(1).strip("/") if prefix_match else ""
         for m in METHOD.finditer(class_source):
-            absolute = cm.start() + m.start()
+            absolute = class_start + m.start()
             # Read only the immediately preceding documentation/attribute block.
             prior = source[max(cm.end(), absolute-1800):absolute]
             lines = prior.splitlines()
