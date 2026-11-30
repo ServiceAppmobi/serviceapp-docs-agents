@@ -1,82 +1,103 @@
 #!/usr/bin/env python3
-"""Static C# controller inventory and Markdown API documentation generator."""
+"""Generate a static API inventory from ASP.NET Web API C# controllers."""
 from __future__ import annotations
-import argparse, json, re
+import argparse
+import json
+import re
 from pathlib import Path
 
-ATTR = re.compile(r"\[(?P<attr>HttpGet|HttpPost|HttpPut|HttpDelete|HttpPatch|Route)(?:\((?P<args>[^)]*)\))?\]", re.I)
-METHOD = re.compile(r"(?P<signature>(?:public|protected|internal)\s+(?:async\s+)?[\w<>,.?\[\]\s]+?\s+(?P<name>\w+)\s*\((?P<params>[^)]*)\))\s*(?:\{|;)", re.M)
-VERBS = {"httpget":"GET","httppost":"POST","httpput":"PUT","httpdelete":"DELETE","httppatch":"PATCH"}
+VERBS = {"HttpGet": "GET", "HttpPost": "POST", "HttpPut": "PUT",
+         "HttpDelete": "DELETE", "HttpPatch": "PATCH"}
+METHOD = re.compile(
+    r"\b(?:public|protected|internal)\s+(?:static\s+)?(?:async\s+)?"
+    r"[\w.<>,?\[\]]+\s+(?P<name>\w+)\s*\((?P<params>[^)]*)\)\s*\{",
+    re.M,
+)
+ATTR = re.compile(r"\[(?P<name>HttpGet|HttpPost|HttpPut|HttpDelete|HttpPatch|Route|RoutePrefix)(?:\((?P<args>[^)]*)\))?\]", re.I)
 
 def clean_xml(value):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", value)).strip()
 
-def preceding_block(source, position, max_chars=2500):
-    lines = source[max(0, position-max_chars):position].splitlines()
-    kept=[]
-    for line in reversed(lines):
-        s=line.strip()
-        if s.startswith("///") or s.startswith("["):
-            kept.append(line)
-        elif not s and kept:
-            break
-        else:
-            break
-    return "\n".join(reversed(kept))
-
 def parse_file(path: Path):
-    source=path.read_text(encoding="utf-8", errors="replace")
-    cm=re.search(r"class\s+(\w+Controller)\b",source)
-    controller=cm.group(1) if cm else path.stem
-    controller_route=""
-    if cm:
-        routes=list(re.finditer(r"\[Route\(([^)]*)\)\]",source[:cm.start()],re.I))
-        if routes: controller_route=routes[-1].group(1).strip().strip('"')
-    found=[]
-    for m in METHOD.finditer(source):
-        block=preceding_block(source,m.start())
-        attrs=list(ATTR.finditer(block))
-        http=[a for a in attrs if a.group("attr").lower() in VERBS]
-        routes=[a for a in attrs if a.group("attr").lower()=="route"]
-        if not http and not routes: continue
-        verb=VERBS[http[-1].group("attr").lower()] if http else "UNSPECIFIED"
-        route_parts=[]
-        if controller_route: route_parts.append(controller_route)
-        for a in routes[-1:]+http[-1:]:
-            if a.group("args"): route_parts.append(a.group("args").strip().strip('"'))
-        route=" / ".join(dict.fromkeys(route_parts)) or "(attribute route not specified)"
-        sm=re.search(r"<summary>(.*?)</summary>",block,re.S)
-        summary=clean_xml(sm.group(1)) if sm else "No XML summary found."
-        pdocs={k:clean_xml(v) for k,v in re.findall(r'<param\s+name="([^"]+)">(.*?)</param>',block,re.S)}
-        params=[]
-        for raw in m.group("params").split(","):
-            raw=raw.strip()
-            if not raw: continue
-            name=raw.split("=")[0].strip().split()[-1].lstrip("@")
-            params.append({"declaration":raw,"name":name,"description":pdocs.get(name,"Description not present in XML comments.")})
-        found.append({"controller":controller,"action":m.group("name"),"http_method":verb,"route":route,"summary":summary,"signature":m.group("signature").strip(),"parameters":params,"source_file":path.name})
+    source = path.read_text(encoding="utf-8-sig", errors="replace")
+    classes = list(re.finditer(r"\bclass\s+(\w+Controller)\b", source))
+    if not classes:
+        return []
+    found = []
+    for ci, cm in enumerate(classes):
+        controller = cm.group(1)
+        class_end = classes[ci + 1].start() if ci + 1 < len(classes) else len(source)
+        class_source = source[cm.start():class_end]
+        prefix_match = re.search(r"\[RoutePrefix\(\s*\"([^\"]+)\"\s*\)\]", source[max(0, cm.start()-1200):cm.start()], re.I)
+        prefix = prefix_match.group(1).strip("/") if prefix_match else ""
+        for m in METHOD.finditer(class_source):
+            absolute = cm.start() + m.start()
+            # Read only the immediately preceding documentation/attribute block.
+            prior = source[max(cm.end(), absolute-1800):absolute]
+            lines = prior.splitlines()
+            block_lines = []
+            for line in reversed(lines):
+                s = line.strip()
+                if s.startswith("///") or (s.startswith("[") and s.endswith("]")):
+                    block_lines.append(s)
+                elif not s and block_lines:
+                    break
+                elif not s:
+                    continue
+                else:
+                    break
+            block = "\n".join(reversed(block_lines))
+            attrs = list(ATTR.finditer(block))
+            verb_attrs = [a for a in attrs if a.group("name").lower() in {v.lower() for v in VERBS}]
+            route_attrs = [a for a in attrs if a.group("name").lower() == "route"]
+            if not verb_attrs and not route_attrs:
+                continue
+            verb = next((v for k, v in VERBS.items() if verb_attrs and verb_attrs[-1].group("name").lower() == k.lower()), "UNSPECIFIED")
+            route = route_attrs[-1].group("args").strip().strip('"') if route_attrs and route_attrs[-1].group("args") else ""
+            full_route = "/".join(x.strip("/") for x in (prefix, route) if x) or f"api/{{controller}}/{m.group('name')}/{{id}}"
+            summary_match = re.search(r"<summary>(.*?)</summary>", block, re.S)
+            summary = clean_xml(summary_match.group(1)) if summary_match else "No XML summary found."
+            param_docs = {k: clean_xml(v) for k, v in re.findall(r'<param\s+name="([^"]+)">(.*?)</param>', block, re.S)}
+            params = []
+            for raw in m.group("params").split(","):
+                raw = raw.strip()
+                if not raw:
+                    continue
+                name = raw.split("=")[0].strip().split()[-1].lstrip("@")
+                params.append({"declaration": raw, "name": name, "description": param_docs.get(name, "Description not present in XML comments.")})
+            found.append({"controller": controller, "action": m.group("name"), "http_method": verb,
+                          "route": full_route, "summary": summary,
+                          "signature": source[absolute: absolute + m.end() - m.start()].split("{")[0].strip(),
+                          "parameters": params, "source_file": path.name})
     return found
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--source",required=True)
-    parser.add_argument("--output",required=True)
-    args=parser.parse_args()
-    source=Path(args.source).resolve(); output=Path(args.output).resolve()
-    if not source.exists(): raise SystemExit(f"Source repository not found: {source}")
-    cs=[p for p in source.rglob("*.cs") if not any(x in {"bin","obj",".git"} for x in p.parts)]
-    actions=[]
-    for p in cs: actions.extend(parse_file(p))
-    actions.sort(key=lambda x:(x["controller"],x["action"]))
-    output.mkdir(parents=True,exist_ok=True)
-    (output/"controller-inventory.json").write_text(json.dumps(actions,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    lines=["# ServiceApp API Reference","","Generated automatically from backend C# source. Static analysis only; validate routes and behavior against the running service.","",f"**Actions discovered:** {len(actions)}",""]
-    if not actions: lines += ["⚠️ No controller actions were detected. Verify the source path and controller conventions.",""]
-    for x in actions:
-        lines += [f"## {x['controller']} · {x['action']}","","**HTTP:** "+x["http_method"]+"  \n**Route attribute(s):** "+x["route"]+"  \n**Source file:** "+x["source_file"],"",x["summary"],"","### Signature","",x["signature"],"","### Parameters","| Name | Declaration | Description |","|---|---|---|"]
-        for p in x["parameters"]: lines.append("| "+p["name"]+" | "+p["declaration"]+" | "+p["description"]+" |")
-        if not x["parameters"]: lines.append("| *(none detected)* | | |")
-        lines += ["","---",""]
-    (output/"api-reference.md").write_text("\n".join(lines),encoding="utf-8")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    source, output = Path(args.source).resolve(), Path(args.output).resolve()
+    if not source.exists():
+        raise SystemExit(f"Source repository not found: {source}")
+    cs = [p for p in source.rglob("*.cs") if not any(x in {"bin", "obj", ".git"} for x in p.parts)]
+    actions = []
+    for path in cs:
+        actions.extend(parse_file(path))
+    actions.sort(key=lambda x: (x["controller"], x["action"]))
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "controller-inventory.json").write_text(json.dumps(actions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = ["# ServiceApp API Reference", "", "Generated automatically from backend C# source. Static analysis only; validate routes and behavior against the running service.", "", f"**Actions discovered:** {len(actions)}", ""]
+    if not actions:
+        raise SystemExit("No API actions detected; refusing to publish an empty API reference.")
+    for item in actions:
+        lines += [f"## {item['controller']} · {item['action']}", "", f"**HTTP:** {item['http_method']}  \n**Route:** {item['route']}  \n**Source:** {item['source_file']}", "", item["summary"], "", "### Signature", "", item["signature"], "", "### Parameters", "| Name | Declaration | Description |", "|---|---|---|"]
+        for p in item["parameters"]:
+            lines.append(f"| {p['name']} | {p['declaration']} | {p['description']} |")
+        if not item["parameters"]:
+            lines.append("| *(none detected)* | | |")
+        lines += ["", "---", ""]
+    (output / "api-reference.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"Generated documentation for {len(actions)} action(s) from {len(cs)} C# files.")
-if __name__=="__main__": main()
+
+if __name__ == "__main__":
+    main()
