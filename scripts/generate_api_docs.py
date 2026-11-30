@@ -21,17 +21,18 @@ def clean_xml(value):
 def parse_file(path: Path):
     source = path.read_text(encoding="utf-8-sig", errors="replace")
     classes = list(re.finditer(r"\bclass\s+(\w+Controller)\b", source))
-    if not classes:
-        return []
+    # Unit fixtures and small partial source files may contain an action without its class.
+    contexts = [(m.start(), m.end(), m.group(1), classes[i + 1].start() if i + 1 < len(classes) else len(source))
+                for i, m in enumerate(classes)]
+    if not contexts:
+        contexts = [(0, 0, path.stem, len(source))]
     found = []
-    for ci, cm in enumerate(classes):
-        controller = cm.group(1)
-        class_end = classes[ci + 1].start() if ci + 1 < len(classes) else len(source)
-        class_source = source[cm.start():class_end]
+    for class_start, class_body_start, controller, class_end in contexts:
+        class_source = source[class_body_start:class_end]
         prefix_match = re.search(r"\[RoutePrefix\(\s*\"([^\"]+)\"\s*\)\]", source[max(0, cm.start()-1200):cm.start()], re.I)
         prefix = prefix_match.group(1).strip("/") if prefix_match else ""
         for m in METHOD.finditer(class_source):
-            absolute = class_start + m.start()
+            absolute = class_body_start + m.start()
             # Read only the immediately preceding documentation/attribute block.
             prior = source[max(cm.end(), absolute-1800):absolute]
             lines = prior.splitlines()
