@@ -1,1 +1,1646 @@
-[]
+[
+  {
+    "controller": "AccountController",
+    "action": "AddUserToStripe",
+    "http_method": "POST",
+    "route": "api/Account/add",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult AddUserToStripe()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "AppleLogin",
+    "http_method": "POST",
+    "route": "api/Account",
+    "summary": "/// Get Auth Token for Apple authentication ///",
+    "signature": "public async Task<IHttpActionResult> AppleLogin([FromBody] string userToken)",
+    "parameters": [
+      {
+        "declaration": "[FromBody] string userToken",
+        "name": "userToken",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "ChangePassword",
+    "http_method": "PUT",
+    "route": "api/Account",
+    "summary": "/// Change password ///",
+    "signature": "public async Task<IHttpActionResult> ChangePassword(ChangePasswordRequest request)",
+    "parameters": [
+      {
+        "declaration": "ChangePasswordRequest request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "CreditCard",
+    "http_method": "POST",
+    "route": "api/Account",
+    "summary": "/// Register credit card ///",
+    "signature": "public IHttpActionResult CreditCard(CreditCardModel.CreditCard request)",
+    "parameters": [
+      {
+        "declaration": "CreditCardModel.CreditCard request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "CreditCard",
+    "http_method": "DELETE",
+    "route": "api/Account",
+    "summary": "/// Delete registered credit card ///",
+    "signature": "public IHttpActionResult CreditCard()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "DeleteContact",
+    "http_method": "DELETE",
+    "route": "api/Account/deleteContact",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult DeleteContact()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "DeleteUserPhoto",
+    "http_method": "DELETE",
+    "route": "api/Account/contacts/image/delete",
+    "summary": "/// Delete user photo ///",
+    "signature": "public IHttpActionResult DeleteUserPhoto()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Disassociate",
+    "http_method": "POST",
+    "route": "api/{controller}/Disassociate/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<ActionResult> Disassociate(string loginProvider, string providerKey)",
+    "parameters": [
+      {
+        "declaration": "string loginProvider",
+        "name": "loginProvider",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string providerKey",
+        "name": "providerKey",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "ExternalLogin",
+    "http_method": "POST",
+    "route": "api/{controller}/ExternalLogin/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public ActionResult ExternalLogin(string provider, string returnUrl)",
+    "parameters": [
+      {
+        "declaration": "string provider",
+        "name": "provider",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string returnUrl",
+        "name": "returnUrl",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "ExternalLoginConfirmation",
+    "http_method": "POST",
+    "route": "api/{controller}/ExternalLoginConfirmation/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<ActionResult> ExternalLoginConfirmation(ExternalLoginConfirmationViewModel model, string returnUrl)",
+    "parameters": [
+      {
+        "declaration": "ExternalLoginConfirmationViewModel model",
+        "name": "model",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string returnUrl",
+        "name": "returnUrl",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "FacebookLogin",
+    "http_method": "POST",
+    "route": "api/Account",
+    "summary": "/// Get Auth Token for Facebook authentication ///",
+    "signature": "public async Task<IHttpActionResult> FacebookLogin([FromBody] string userToken)",
+    "parameters": [
+      {
+        "declaration": "[FromBody] string userToken",
+        "name": "userToken",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "GetServiceEnabled",
+    "http_method": "GET",
+    "route": "api/Account/contact/serviceEnabled",
+    "summary": "/// Get value from the field Service Enabled ///",
+    "signature": "public IHttpActionResult GetServiceEnabled()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "GetUserData",
+    "http_method": "GET",
+    "route": "api/Account",
+    "summary": "/// Get user profile ///",
+    "signature": "public IHttpActionResult GetUserData()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "GetUserDataByPhone",
+    "http_method": "GET",
+    "route": "api/Account",
+    "summary": "/// Get user profile by phone ///",
+    "signature": "public async Task<IHttpActionResult> GetUserDataByPhone(string phoneNumber, string smsCode)",
+    "parameters": [
+      {
+        "declaration": "string phoneNumber",
+        "name": "phoneNumber",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string smsCode",
+        "name": "smsCode",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "GoogleLogin",
+    "http_method": "POST",
+    "route": "api/Account",
+    "summary": "/// Get Auth Token for Google authentication ///",
+    "signature": "public async Task<IHttpActionResult> GoogleLogin([FromBody]string userToken)",
+    "parameters": [
+      {
+        "declaration": "[FromBody]string userToken",
+        "name": "userToken",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "HealthCheck",
+    "http_method": "GET",
+    "route": "api/Account/healthCheck",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult HealthCheck()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Language",
+    "http_method": "GET",
+    "route": "api/{controller}/Language/{id}",
+    "summary": "/// Ustawienie domyślnego języka na pdostawie wartości z MD ///",
+    "signature": "public ActionResult Language()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Language",
+    "http_method": "POST",
+    "route": "api/{controller}/Language/{id}",
+    "summary": "/// Ustawienie domyślnego języka na podstawie wartości z MD ///",
+    "signature": "public ActionResult Language(string languageCode)",
+    "parameters": [
+      {
+        "declaration": "string languageCode",
+        "name": "languageCode",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "LinkLogin",
+    "http_method": "POST",
+    "route": "api/{controller}/LinkLogin/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public ActionResult LinkLogin(string provider)",
+    "parameters": [
+      {
+        "declaration": "string provider",
+        "name": "provider",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Login",
+    "http_method": "POST",
+    "route": "api/{controller}/Login/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<ActionResult> Login(LoginViewModel model, string returnUrl)",
+    "parameters": [
+      {
+        "declaration": "LoginViewModel model",
+        "name": "model",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string returnUrl",
+        "name": "returnUrl",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Manage",
+    "http_method": "POST",
+    "route": "api/{controller}/Manage/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<ActionResult> Manage(ManageUserViewModel model)",
+    "parameters": [
+      {
+        "declaration": "ManageUserViewModel model",
+        "name": "model",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "PasswordReminder",
+    "http_method": "POST",
+    "route": "api/{controller}/PasswordReminder/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<ActionResult> PasswordReminder(PasswordReminderViewModel model)",
+    "parameters": [
+      {
+        "declaration": "PasswordReminderViewModel model",
+        "name": "model",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Register",
+    "http_method": "POST",
+    "route": "api/{controller}/Register/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<ActionResult> Register(RegisterViewModel model)",
+    "parameters": [
+      {
+        "declaration": "RegisterViewModel model",
+        "name": "model",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "Token",
+    "http_method": "POST",
+    "route": "api/Account",
+    "summary": "/// Get Auth Token ///",
+    "signature": "public async Task<IHttpActionResult> Token(TokenRequest request)",
+    "parameters": [
+      {
+        "declaration": "TokenRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "TokenTest",
+    "http_method": "GET",
+    "route": "api/Account",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult TokenTest()",
+    "parameters": [],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "AccountController",
+    "action": "UploadUserPhoto",
+    "http_method": "POST",
+    "route": "api/Account/contacts/image/upload",
+    "summary": "/// Upload user photo ///",
+    "signature": "public IHttpActionResult UploadUserPhoto([FromBody] UploadUserPhoto request)",
+    "parameters": [
+      {
+        "declaration": "[FromBody] UploadUserPhoto request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "AccountController.cs"
+  },
+  {
+    "controller": "BillsController",
+    "action": "PaymentError",
+    "http_method": "POST",
+    "route": "api/{controller}/PaymentError/{id}",
+    "summary": "/// Błędna obsługa płatności Przelewy24 ///",
+    "signature": "public ActionResult PaymentError(string p24_session_id, string p24_order_id, string p24_kwota, string p24_error_code, string p24_order_id_full, string p24_crc)",
+    "parameters": [
+      {
+        "declaration": "string p24_session_id",
+        "name": "p24_session_id",
+        "description": "id sesji"
+      },
+      {
+        "declaration": "string p24_order_id",
+        "name": "p24_order_id",
+        "description": "id zamówienia"
+      },
+      {
+        "declaration": "string p24_kwota",
+        "name": "p24_kwota",
+        "description": "kwota"
+      },
+      {
+        "declaration": "string p24_error_code",
+        "name": "p24_error_code",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string p24_order_id_full",
+        "name": "p24_order_id_full",
+        "description": ""
+      },
+      {
+        "declaration": "string p24_crc",
+        "name": "p24_crc",
+        "description": "klucz"
+      }
+    ],
+    "source_file": "BillsController.cs"
+  },
+  {
+    "controller": "BillsController",
+    "action": "PaymentOk",
+    "http_method": "POST",
+    "route": "api/{controller}/PaymentOk/{id}",
+    "summary": "/// Pozytywna obsługa płatności Przelewy24 ///",
+    "signature": "public ActionResult PaymentOk(string p24_session_id, string p24_order_id, string p24_kwota, string p24_karta, string p24_order_id_full, string p24_crc)",
+    "parameters": [
+      {
+        "declaration": "string p24_session_id",
+        "name": "p24_session_id",
+        "description": "id sesji"
+      },
+      {
+        "declaration": "string p24_order_id",
+        "name": "p24_order_id",
+        "description": "id zamówienia"
+      },
+      {
+        "declaration": "string p24_kwota",
+        "name": "p24_kwota",
+        "description": "kwota"
+      },
+      {
+        "declaration": "string p24_karta",
+        "name": "p24_karta",
+        "description": "karta"
+      },
+      {
+        "declaration": "string p24_order_id_full",
+        "name": "p24_order_id_full",
+        "description": ""
+      },
+      {
+        "declaration": "string p24_crc",
+        "name": "p24_crc",
+        "description": "klucz"
+      }
+    ],
+    "source_file": "BillsController.cs"
+  },
+  {
+    "controller": "CheckoutController",
+    "action": "Checkout",
+    "http_method": "POST",
+    "route": "api/{controller}/Checkout/{id}",
+    "summary": "/// CreatePayment for braintree payment ///",
+    "signature": "public async Task<IHttpActionResult> Checkout(BraintreePaymentRequest payment)",
+    "parameters": [
+      {
+        "declaration": "BraintreePaymentRequest payment",
+        "name": "payment",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "CheckoutController.cs"
+  },
+  {
+    "controller": "CheckoutController",
+    "action": "GetBraintreeTransactionHistory",
+    "http_method": "GET",
+    "route": "api/{controller}/GetBraintreeTransactionHistory/{id}",
+    "summary": "/// Get Braintree Transaction History for braintree payment ///",
+    "signature": "public IHttpActionResult GetBraintreeTransactionHistory(string customerId)",
+    "parameters": [
+      {
+        "declaration": "string customerId",
+        "name": "customerId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "CheckoutController.cs"
+  },
+  {
+    "controller": "CheckoutController",
+    "action": "GetClientToken",
+    "http_method": "GET",
+    "route": "api/{controller}/GetClientToken/{id}",
+    "summary": "/// GetClientToken for braintree payment ///",
+    "signature": "public IHttpActionResult GetClientToken(string customerId)",
+    "parameters": [
+      {
+        "declaration": "string customerId",
+        "name": "customerId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "CheckoutController.cs"
+  },
+  {
+    "controller": "ClientController",
+    "action": "DeletePendingOrder",
+    "http_method": "POST",
+    "route": "api/{controller}/DeletePendingOrder/{id}",
+    "summary": "/// Delete pending order ///",
+    "signature": "public IHttpActionResult DeletePendingOrder(DeleteOrderRequest request)",
+    "parameters": [
+      {
+        "declaration": "DeleteOrderRequest request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "ClientController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "AddAdvance",
+    "http_method": "POST",
+    "route": "api/Community/advances/add",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult AddAdvance(AddAdvanceRequest request)",
+    "parameters": [
+      {
+        "declaration": "AddAdvanceRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "CheckIfCommunityMember",
+    "http_method": "GET",
+    "route": "api/Community",
+    "summary": "/// Check if user is community member ///",
+    "signature": "public IHttpActionResult CheckIfCommunityMember()",
+    "parameters": [],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "GetCommunity",
+    "http_method": "POST",
+    "route": "api/Community",
+    "summary": "/// Lista wspólnot mieszkaniowych ///",
+    "signature": "public HttpResponseMessage GetCommunity(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "GetCommunityFinanceInfo",
+    "http_method": "POST",
+    "route": "api/Community",
+    "summary": "/// Informacje finansowe ///",
+    "signature": "public HttpResponseMessage GetCommunityFinanceInfo(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "GetCommunityInfo",
+    "http_method": "POST",
+    "route": "api/Community",
+    "summary": "/// Szczegółowa informacja o wspólnocie ///",
+    "signature": "public HttpResponseMessage GetCommunityInfo(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "GetCommunityManagement",
+    "http_method": "POST",
+    "route": "api/Community",
+    "summary": "/// Zarząd ///",
+    "signature": "public HttpResponseMessage GetCommunityManagement(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": ""
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "GetCommunityMembers",
+    "http_method": "POST",
+    "route": "api/Community",
+    "summary": "/// Członkowie wspólnoty ///",
+    "signature": "public HttpResponseMessage GetCommunityMembers(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "GetContactDetails",
+    "http_method": "GET",
+    "route": "api/Community",
+    "summary": "/// Get community data ///",
+    "signature": "public IHttpActionResult GetContactDetails()",
+    "parameters": [],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "Management",
+    "http_method": "GET",
+    "route": "api/{controller}/Management/{id}",
+    "summary": "/// Zarząd ///",
+    "signature": "public ActionResult Management()",
+    "parameters": [],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "Management",
+    "http_method": "POST",
+    "route": "api/{controller}/Management/{id}",
+    "summary": "/// Zarząd ///",
+    "signature": "public ActionResult Management(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CommunityController",
+    "action": "RegisterFailureReport",
+    "http_method": "POST",
+    "route": "api/Community",
+    "summary": "/// Register failure report ///",
+    "signature": "public IHttpActionResult RegisterFailureReport(RegisterReport request)",
+    "parameters": [
+      {
+        "declaration": "RegisterReport request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "CommunityController.cs"
+  },
+  {
+    "controller": "CorrespondenceController",
+    "action": "EmailSend",
+    "http_method": "GET",
+    "route": "api/{controller}/EmailSend/{id}",
+    "summary": "/// Wysyłanie maila z poziomu administratora ///",
+    "signature": "public ActionResult EmailSend()",
+    "parameters": [],
+    "source_file": "CorrespondenceController.cs"
+  },
+  {
+    "controller": "CorrespondenceController",
+    "action": "EmailSend",
+    "http_method": "POST",
+    "route": "api/{controller}/EmailSend/{id}",
+    "summary": "/// Wysłanie/zapisanie emaila ///",
+    "signature": "public ActionResult EmailSend(EmailViewModel model)",
+    "parameters": [
+      {
+        "declaration": "EmailViewModel model",
+        "name": "model",
+        "description": "obiekt email"
+      }
+    ],
+    "source_file": "CorrespondenceController.cs"
+  },
+  {
+    "controller": "DictionariesController",
+    "action": "CreditCardType",
+    "http_method": "GET",
+    "route": "api/{controller}/CreditCardType/{id}",
+    "summary": "/// Get credit cards types ///",
+    "signature": "public IHttpActionResult CreditCardType()",
+    "parameters": [],
+    "source_file": "DictionariesController.cs"
+  },
+  {
+    "controller": "DictionariesController",
+    "action": "GetAccountType",
+    "http_method": "GET",
+    "route": "api/{controller}/GetAccountType/{id}",
+    "summary": "/// Pobranie typu konta ///",
+    "signature": "public IHttpActionResult GetAccountType()",
+    "parameters": [],
+    "source_file": "DictionariesController.cs"
+  },
+  {
+    "controller": "DictionariesController",
+    "action": "GetAllTypesServices",
+    "http_method": "GET",
+    "route": "api/{controller}/GetAllTypesServices/{id}",
+    "summary": "/// Pobranie całej listy typu świadczonych usług ///",
+    "signature": "public IHttpActionResult GetAllTypesServices()",
+    "parameters": [],
+    "source_file": "DictionariesController.cs"
+  },
+  {
+    "controller": "DictionariesController",
+    "action": "GetCountries",
+    "http_method": "GET",
+    "route": "api/{controller}/GetCountries/{id}",
+    "summary": "/// Pobierz listę Państw wraz kodem kierunkowym ///",
+    "signature": "public IHttpActionResult GetCountries()",
+    "parameters": [],
+    "source_file": "DictionariesController.cs"
+  },
+  {
+    "controller": "DictionariesController",
+    "action": "GetDistanceArea",
+    "http_method": "GET",
+    "route": "api/{controller}/GetDistanceArea/{id}",
+    "summary": "/// Pobranie wartości odległości świadczonych usług ///",
+    "signature": "public IHttpActionResult GetDistanceArea()",
+    "parameters": [],
+    "source_file": "DictionariesController.cs"
+  },
+  {
+    "controller": "DictionariesController",
+    "action": "GetFailureSubjects",
+    "http_method": "GET",
+    "route": "api/{controller}/GetFailureSubjects/{id}",
+    "summary": "/// Get failure subjects ///",
+    "signature": "public IHttpActionResult GetFailureSubjects()",
+    "parameters": [],
+    "source_file": "DictionariesController.cs"
+  },
+  {
+    "controller": "DocumentsController",
+    "action": "AdAdd",
+    "http_method": "GET",
+    "route": "api/{controller}/AdAdd/{id}",
+    "summary": "/// Dodanie ogłoszenia - zaczytanie danych ///",
+    "signature": "public ActionResult AdAdd()",
+    "parameters": [],
+    "source_file": "DocumentsController.cs"
+  },
+  {
+    "controller": "DocumentsController",
+    "action": "AdAdd",
+    "http_method": "POST",
+    "route": "api/{controller}/AdAdd/{id}",
+    "summary": "/// Dodanie ogłoszenia - zapisanie danych ///",
+    "signature": "public ActionResult AdAdd(AddsViewModel model)",
+    "parameters": [
+      {
+        "declaration": "AddsViewModel model",
+        "name": "model",
+        "description": "Model ogłoszenie"
+      }
+    ],
+    "source_file": "DocumentsController.cs"
+  },
+  {
+    "controller": "DocumentsController",
+    "action": "AdEdit",
+    "http_method": "GET",
+    "route": "api/{controller}/AdEdit/{id}",
+    "summary": "/// Edycja ogłoszenia - zaczytanie wartości ///",
+    "signature": "public ActionResult AdEdit(Guid id)",
+    "parameters": [
+      {
+        "declaration": "Guid id",
+        "name": "id",
+        "description": "id edytowanego ogłoszenia"
+      }
+    ],
+    "source_file": "DocumentsController.cs"
+  },
+  {
+    "controller": "DocumentsController",
+    "action": "AdEdit",
+    "http_method": "POST",
+    "route": "api/{controller}/AdEdit/{id}",
+    "summary": "/// Edycja ogłoszenia - zapis wartości ///",
+    "signature": "public ActionResult AdEdit(AddsViewModel model)",
+    "parameters": [
+      {
+        "declaration": "AddsViewModel model",
+        "name": "model",
+        "description": "model ogłoszenie"
+      }
+    ],
+    "source_file": "DocumentsController.cs"
+  },
+  {
+    "controller": "FinanceController",
+    "action": "GetBills",
+    "http_method": "POST",
+    "route": "api/{controller}/GetBills/{id}",
+    "summary": "/// Rachunki ///",
+    "signature": "public HttpResponseMessage GetBills(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "FinanceController.cs"
+  },
+  {
+    "controller": "FinanceController",
+    "action": "GetIncomes",
+    "http_method": "POST",
+    "route": "api/{controller}/GetIncomes/{id}",
+    "summary": "/// Wpłaty ///",
+    "signature": "public HttpResponseMessage GetIncomes(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "FinanceController.cs"
+  },
+  {
+    "controller": "FinanceController",
+    "action": "GetInvoices",
+    "http_method": "POST",
+    "route": "api/{controller}/GetInvoices/{id}",
+    "summary": "/// Faktury IZarzadca ///",
+    "signature": "public HttpResponseMessage GetInvoices(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "FinanceController.cs"
+  },
+  {
+    "controller": "FinanceController",
+    "action": "GetProfits",
+    "http_method": "POST",
+    "route": "api/{controller}/GetProfits/{id}",
+    "summary": "/// Przychód ///",
+    "signature": "public HttpResponseMessage GetProfits(HttpRequestMessage req)",
+    "parameters": [
+      {
+        "declaration": "HttpRequestMessage req",
+        "name": "req",
+        "description": "request"
+      }
+    ],
+    "source_file": "FinanceController.cs"
+  },
+  {
+    "controller": "FinancesController",
+    "action": "AddBill",
+    "http_method": "GET",
+    "route": "api/{controller}/AddBill/{id}",
+    "summary": "/// Dodanie rachunku - zaczytanie danych ///",
+    "signature": "public ViewResult AddBill()",
+    "parameters": [],
+    "source_file": "FinancesController.cs"
+  },
+  {
+    "controller": "FinancesController",
+    "action": "AddBill",
+    "http_method": "POST",
+    "route": "api/{controller}/AddBill/{id}",
+    "summary": "/// Dodanie rachunku - zapisanie danych ///",
+    "signature": "public ViewResult AddBill(BillsViewModel model)",
+    "parameters": [
+      {
+        "declaration": "BillsViewModel model",
+        "name": "model",
+        "description": "model rachunku"
+      }
+    ],
+    "source_file": "FinancesController.cs"
+  },
+  {
+    "controller": "FinancesController",
+    "action": "ProfitAdd",
+    "http_method": "GET",
+    "route": "api/{controller}/ProfitAdd/{id}",
+    "summary": "/// Dodaj nowy dokument przchód - pobranie danych ///",
+    "signature": "public ViewResult ProfitAdd()",
+    "parameters": [],
+    "source_file": "FinancesController.cs"
+  },
+  {
+    "controller": "FinancesController",
+    "action": "ProfitAdd",
+    "http_method": "POST",
+    "route": "api/{controller}/ProfitAdd/{id}",
+    "summary": "/// Dodaj nowy dokument przchód - zapisanie danych ///",
+    "signature": "public ActionResult ProfitAdd(ProfitViewModel model)",
+    "parameters": [
+      {
+        "declaration": "ProfitViewModel model",
+        "name": "model",
+        "description": "Obiekt przychód"
+      }
+    ],
+    "source_file": "FinancesController.cs"
+  },
+  {
+    "controller": "HomeController",
+    "action": "CounterAdd",
+    "http_method": "GET",
+    "route": "api/{controller}/CounterAdd/{id}",
+    "summary": "/// Dodaj odczyt licznika - pobranie danych ///",
+    "signature": "public ActionResult CounterAdd(Guid id)",
+    "parameters": [
+      {
+        "declaration": "Guid id",
+        "name": "id",
+        "description": "id licznika"
+      }
+    ],
+    "source_file": "HomeController.cs"
+  },
+  {
+    "controller": "HomeController",
+    "action": "CounterAdd",
+    "http_method": "POST",
+    "route": "api/{controller}/CounterAdd/{id}",
+    "summary": "/// Dodanie nowego odczyty licznika - zapis danych ///",
+    "signature": "public ActionResult CounterAdd(CounterViewModel model, Guid id)",
+    "parameters": [
+      {
+        "declaration": "CounterViewModel model",
+        "name": "model",
+        "description": "model licznika"
+      },
+      {
+        "declaration": "Guid id",
+        "name": "id",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "HomeController.cs"
+  },
+  {
+    "controller": "HomeController",
+    "action": "MyData",
+    "http_method": "POST",
+    "route": "api/{controller}/MyData/{id}",
+    "summary": "/// Moje dane - zapisanie danych ///",
+    "signature": "public ActionResult MyData(string email, string phone)",
+    "parameters": [
+      {
+        "declaration": "string email",
+        "name": "email",
+        "description": "email"
+      },
+      {
+        "declaration": "string phone",
+        "name": "phone",
+        "description": "telefon"
+      }
+    ],
+    "source_file": "HomeController.cs"
+  },
+  {
+    "controller": "NotificationsController",
+    "action": "DeleteDevice",
+    "http_method": "POST",
+    "route": "api/{controller}/DeleteDevice/{id}",
+    "summary": "/// Skasowanie urządzenie z systemu powiadomień Push ///",
+    "signature": "public IHttpActionResult DeleteDevice(DeviceRegistrationBase request)",
+    "parameters": [
+      {
+        "declaration": "DeviceRegistrationBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "NotificationsController.cs"
+  },
+  {
+    "controller": "NotificationsController",
+    "action": "RegisterOrUpdateDevice",
+    "http_method": "POST",
+    "route": "api/{controller}/RegisterOrUpdateDevice/{id}",
+    "summary": "/// Rejestraja urządzenia do systemu powiadomień push ///",
+    "signature": "public IHttpActionResult RegisterOrUpdateDevice(DeviceRegistration request)",
+    "parameters": [
+      {
+        "declaration": "DeviceRegistration request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "NotificationsController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "CreatePaymentIntent",
+    "http_method": "POST",
+    "route": "api/Payment/create-payment-intent",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult CreatePaymentIntent(BeginPaymentRequest request)",
+    "parameters": [
+      {
+        "declaration": "BeginPaymentRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "CreatePromotionPaymentIntent",
+    "http_method": "POST",
+    "route": "api/Payment/create-promotion-payment-intent",
+    "summary": "/// Begin a paid service promotion. Recipients (nearest potential clients) are notified via push /// only after Stripe confirms the payment through the endpoint. ///",
+    "signature": "public IHttpActionResult CreatePromotionPaymentIntent(SendServicePromotionRequest request)",
+    "parameters": [
+      {
+        "declaration": "SendServicePromotionRequest request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "GetListPaymentMethods",
+    "http_method": "GET",
+    "route": "api/Payment/list-payment-methods",
+    "summary": "/// Return user payment methods ///",
+    "signature": "public IHttpActionResult GetListPaymentMethods()",
+    "parameters": [],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "GetPriceInfo",
+    "http_method": "GET",
+    "route": "api/Payment/info-credit-card",
+    "summary": "/// Get price info by product ///",
+    "signature": "public IHttpActionResult GetPriceInfo()",
+    "parameters": [],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "Przelewy",
+    "http_method": "POST",
+    "route": "api/{controller}/Przelewy/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public ActionResult Przelewy()",
+    "parameters": [],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "StripeWebhook",
+    "http_method": "POST",
+    "route": "api/Payment/webhook",
+    "summary": "/// Stripe webhook endpoint. Verifies the event signature and, for confirmed service promotion payments, /// triggers the \"ServicePromotion\" push notification to the nearest potential clients. ///",
+    "signature": "public IHttpActionResult StripeWebhook()",
+    "parameters": [],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "PaymentController",
+    "action": "UsePaymentIntent",
+    "http_method": "POST",
+    "route": "api/Payment/use-payment-intent/{paymentIntentId}",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult UsePaymentIntent(string paymentIntentId)",
+    "parameters": [
+      {
+        "declaration": "string paymentIntentId",
+        "name": "paymentIntentId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "PaymentController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "AcceptOrder",
+    "http_method": "POST",
+    "route": "api/{controller}/AcceptOrder/{id}",
+    "summary": "/// Akceptacja zlecenia przez wykonawce ///",
+    "signature": "public IHttpActionResult AcceptOrder(OrderRequestBase request)",
+    "parameters": [
+      {
+        "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "GetAcceptedOrders",
+    "http_method": "GET",
+    "route": "api/{controller}/GetAcceptedOrders/{id}",
+    "summary": "/// Lista zleceń zaakceptowanych przez wykonawce ///",
+    "signature": "public IHttpActionResult GetAcceptedOrders()",
+    "parameters": [],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "GetCompletedOrderDetails",
+    "http_method": "POST",
+    "route": "api/{controller}/GetCompletedOrderDetails/{id}",
+    "summary": "/// Szczegóły zakończonego zlecenia ///",
+    "signature": "public IHttpActionResult GetCompletedOrderDetails(OrderRequestBase request)",
+    "parameters": [
+      {
+        "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "GetCompletedOrders",
+    "http_method": "GET",
+    "route": "api/{controller}/GetCompletedOrders/{id}",
+    "summary": "/// Lista zakończonych zleceń przez wykonawcę ///",
+    "signature": "public IHttpActionResult GetCompletedOrders()",
+    "parameters": [],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "GetPendingOrderDetails",
+    "http_method": "POST",
+    "route": "api/{controller}/GetPendingOrderDetails/{id}",
+    "summary": "/// Pobieranie sczegółów zlecenia oczekującego na akceptacje wykonawcy ///",
+    "signature": "public IHttpActionResult GetPendingOrderDetails(OrderRequestBase request)",
+    "parameters": [
+      {
+        "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "GetPendingOrders",
+    "http_method": "GET",
+    "route": "api/{controller}/GetPendingOrders/{id}",
+    "summary": "/// Lista zleceń oczekujących na akceptacje wykonawcy ///",
+    "signature": "public IHttpActionResult GetPendingOrders()",
+    "parameters": [],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "MarkOrderAsPaid",
+    "http_method": "POST",
+    "route": "api/{controller}/MarkOrderAsPaid/{id}",
+    "summary": "/// Mark order as paid ///",
+    "signature": "public IHttpActionResult MarkOrderAsPaid(OrderRequestBase request)",
+    "parameters": [
+      {
+        "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "RejectOrder",
+    "http_method": "POST",
+    "route": "api/{controller}/RejectOrder/{id}",
+    "summary": "/// Odrzucenie zlecenia przez wykonawce ///",
+    "signature": "public IHttpActionResult RejectOrder(OrderRequestBase request)",
+    "parameters": [
+      {
+        "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "RealEstateController",
+    "action": "GetBasements",
+    "http_method": "POST",
+    "route": "api/{controller}/GetBasements/{id}",
+    "summary": "/// Piwnica użytkownika ///",
+    "signature": "public HttpResponseMessage GetBasements()",
+    "parameters": [],
+    "source_file": "RealEstateController.cs"
+  },
+  {
+    "controller": "RealEstateController",
+    "action": "GetGarages",
+    "http_method": "POST",
+    "route": "api/{controller}/GetGarages/{id}",
+    "summary": "/// Garaże użytkownika ///",
+    "signature": "public HttpResponseMessage GetGarages()",
+    "parameters": [],
+    "source_file": "RealEstateController.cs"
+  },
+  {
+    "controller": "RealEstateController",
+    "action": "GetLocals",
+    "http_method": "POST",
+    "route": "api/{controller}/GetLocals/{id}",
+    "summary": "/// Mieszkania użytkownika ///",
+    "signature": "public HttpResponseMessage GetLocals()",
+    "parameters": [],
+    "source_file": "RealEstateController.cs"
+  },
+  {
+    "controller": "RealEstateController",
+    "action": "GetParkings",
+    "http_method": "POST",
+    "route": "api/{controller}/GetParkings/{id}",
+    "summary": "/// Parkingi użytkowników ///",
+    "signature": "public HttpResponseMessage GetParkings()",
+    "parameters": [],
+    "source_file": "RealEstateController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "AccountVerification",
+    "http_method": "POST",
+    "route": "api/{controller}/AccountVerification/{id}",
+    "summary": "/// Weryfikacja drogą SMS konto do rejestracji ///",
+    "signature": "public IHttpActionResult AccountVerification(SMSVerification request)",
+    "parameters": [
+      {
+        "declaration": "SMSVerification request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "CheckVerificationCode",
+    "http_method": "POST",
+    "route": "api/{controller}/CheckVerificationCode/{id}",
+    "summary": "/// Weryfikacja poprawności wpisanego kodu telefonu ///",
+    "signature": "public IHttpActionResult CheckVerificationCode(SmsCodeVerification request)",
+    "parameters": [
+      {
+        "declaration": "SmsCodeVerification request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "GetLoginExists",
+    "http_method": "POST",
+    "route": "api/{controller}/GetLoginExists/{id}",
+    "summary": "/// Weryfikacja czy dany login istnieje ///",
+    "signature": "public IHttpActionResult GetLoginExists(RegisterModel request)",
+    "parameters": [
+      {
+        "declaration": "RegisterModel request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "RegisterCustomer",
+    "http_method": "POST",
+    "route": "api/{controller}/RegisterCustomer/{id}",
+    "summary": "/// Rejestracja użytkownika ///",
+    "signature": "public async Task<IHttpActionResult> RegisterCustomer(RegisterModel request)",
+    "parameters": [
+      {
+        "declaration": "RegisterModel request",
+        "name": "request",
+        "description": "request"
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "RegisterCustomerInSql",
+    "http_method": "POST",
+    "route": "api/{controller}/RegisterCustomerInSql/{id}",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult RegisterCustomerInSql(RegisterModel request)",
+    "parameters": [
+      {
+        "declaration": "RegisterModel request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "RegisterServiceProvider",
+    "http_method": "POST",
+    "route": "api/{controller}/RegisterServiceProvider/{id}",
+    "summary": "/// Rejestracja wykonawcy ///",
+    "signature": "public async Task<IHttpActionResult> RegisterServiceProvider(RegisterServiceProviderModel request)",
+    "parameters": [
+      {
+        "declaration": "RegisterServiceProviderModel request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "RegisterController",
+    "action": "RequestContacts",
+    "http_method": "POST",
+    "route": "api/{controller}/RequestContacts/{id}",
+    "summary": "/// Rejestracja kontaktow do powiadomienia sms/email ///",
+    "signature": "public IHttpActionResult RequestContacts(RequestContactModel request)",
+    "parameters": [
+      {
+        "declaration": "RequestContactModel request",
+        "name": "request",
+        "description": "request"
+      }
+    ],
+    "source_file": "RegisterController.cs"
+  },
+  {
+    "controller": "ReportsController",
+    "action": "FailureAdd",
+    "http_method": "GET",
+    "route": "api/{controller}/FailureAdd/{id}",
+    "summary": "/// Nowa awaria - zaczytanie wartości ///",
+    "signature": "public ActionResult FailureAdd()",
+    "parameters": [],
+    "source_file": "ReportsController.cs"
+  },
+  {
+    "controller": "ReportsController",
+    "action": "FailureAdd",
+    "http_method": "POST",
+    "route": "api/{controller}/FailureAdd/{id}",
+    "summary": "/// Nowa awaria - zapisanie danych ///",
+    "signature": "public ActionResult FailureAdd(FailuresViewModel model)",
+    "parameters": [
+      {
+        "declaration": "FailuresViewModel model",
+        "name": "model",
+        "description": "model awaria"
+      }
+    ],
+    "source_file": "ReportsController.cs"
+  },
+  {
+    "controller": "ReportsController",
+    "action": "FailureEdit",
+    "http_method": "GET",
+    "route": "api/{controller}/FailureEdit/{id}",
+    "summary": "/// Zaczytanie wartości domyślnych dla wybranej awarri ///",
+    "signature": "public ActionResult FailureEdit(Guid id)",
+    "parameters": [
+      {
+        "declaration": "Guid id",
+        "name": "id",
+        "description": "Id awarii"
+      }
+    ],
+    "source_file": "ReportsController.cs"
+  },
+  {
+    "controller": "ReportsController",
+    "action": "FailureEdit",
+    "http_method": "POST",
+    "route": "api/{controller}/FailureEdit/{id}",
+    "summary": "/// Edycja awarii - zapisanie danych ///",
+    "signature": "public ActionResult FailureEdit(FailuresViewModel model)",
+    "parameters": [
+      {
+        "declaration": "FailuresViewModel model",
+        "name": "model",
+        "description": "model awarii"
+      }
+    ],
+    "source_file": "ReportsController.cs"
+  },
+  {
+    "controller": "ReportsController",
+    "action": "Report",
+    "http_method": "GET",
+    "route": "api/{controller}/Report/{id}",
+    "summary": "/// Raport - pobranie danych ///",
+    "signature": "public ActionResult Report()",
+    "parameters": [],
+    "source_file": "ReportsController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "GetPromotionRecipients",
+    "http_method": "GET",
+    "route": "GetPromotionRecipients",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult GetPromotionRecipients(double radius = 10, int? maxRecipients = null)",
+    "parameters": [
+      {
+        "declaration": "double radius = 10",
+        "name": "radius",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "int? maxRecipients = null",
+        "name": "maxRecipients",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "GetServiceProvider",
+    "http_method": "POST",
+    "route": "api/{controller}/GetServiceProvider/{id}",
+    "summary": "/// Szczegóły dostawcy usług ///",
+    "signature": "public IHttpActionResult GetServiceProvider(ServiceProviderInputModel request)",
+    "parameters": [
+      {
+        "declaration": "ServiceProviderInputModel request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "GetServiceProviderOpinions",
+    "http_method": "POST",
+    "route": "api/{controller}/GetServiceProviderOpinions/{id}",
+    "summary": "/// Lista opinii o wykonawcy ///",
+    "signature": "public IHttpActionResult GetServiceProviderOpinions(UserModel request)",
+    "parameters": [
+      {
+        "declaration": "UserModel request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "GetServiceProviders",
+    "http_method": "POST",
+    "route": "api/{controller}/GetServiceProviders/{id}",
+    "summary": "/// Lista zarejestrowanych firm świadczących usługi ///",
+    "signature": "public IHttpActionResult GetServiceProviders(GetCompaniesModel request)",
+    "parameters": [
+      {
+        "declaration": "GetCompaniesModel request",
+        "name": "request",
+        "description": "request"
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "GetServiceRequest",
+    "http_method": "POST",
+    "route": "api/{controller}/GetServiceRequest/{id}",
+    "summary": "/// Szczegóły zlecenia usługi ///",
+    "signature": "public IHttpActionResult GetServiceRequest(GetServiceModel request)",
+    "parameters": [
+      {
+        "declaration": "GetServiceModel request",
+        "name": "request",
+        "description": ""
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "GetServices",
+    "http_method": "POST",
+    "route": "api/{controller}/GetServices/{id}",
+    "summary": "/// Lista typów usług ///",
+    "signature": "public IHttpActionResult GetServices(TypeServiceModel request)",
+    "parameters": [
+      {
+        "declaration": "TypeServiceModel request",
+        "name": "request",
+        "description": "request"
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "RegisterServiceRequest",
+    "http_method": "POST",
+    "route": "api/{controller}/RegisterServiceRequest/{id}",
+    "summary": "/// Rejestracja usługi ///",
+    "signature": "public IHttpActionResult RegisterServiceRequest(RegisterServiceModel request)",
+    "parameters": [
+      {
+        "declaration": "RegisterServiceModel request",
+        "name": "request",
+        "description": "request"
+      }
+    ],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "ServiceController",
+    "action": "Test",
+    "http_method": "GET",
+    "route": "api/{controller}/Test/{id}",
+    "summary": "/// Test access to this controller ///",
+    "signature": "public IHttpActionResult Test()",
+    "parameters": [],
+    "source_file": "ServiceController.cs"
+  },
+  {
+    "controller": "StudentsController",
+    "action": "Delete",
+    "http_method": "UNSPECIFIED",
+    "route": "api/Students/{userName:alpha}",
+    "summary": "/// Delete student ///",
+    "signature": "public HttpResponseMessage Delete(string userName)",
+    "parameters": [
+      {
+        "declaration": "string userName",
+        "name": "userName",
+        "description": "Unique username"
+      }
+    ],
+    "source_file": "StudentsController.cs"
+  },
+  {
+    "controller": "StudentsController",
+    "action": "Get",
+    "http_method": "UNSPECIFIED",
+    "route": "api/Students",
+    "summary": "/// Get all students ///",
+    "signature": "public IHttpActionResult Get()",
+    "parameters": [],
+    "source_file": "StudentsController.cs"
+  },
+  {
+    "controller": "StudentsController",
+    "action": "Get",
+    "http_method": "UNSPECIFIED",
+    "route": "api/Students/{userName:alpha}\", Name = \"GetStudentByUserName",
+    "summary": "/// Get student ///",
+    "signature": "public IHttpActionResult Get(string userName)",
+    "parameters": [
+      {
+        "declaration": "string userName",
+        "name": "userName",
+        "description": "Unique username"
+      }
+    ],
+    "source_file": "StudentsController.cs"
+  },
+  {
+    "controller": "StudentsController",
+    "action": "Post",
+    "http_method": "UNSPECIFIED",
+    "route": "api/Students",
+    "summary": "/// Add new student ///",
+    "signature": "public IHttpActionResult Post(Student student)",
+    "parameters": [
+      {
+        "declaration": "Student student",
+        "name": "student",
+        "description": "Student Model"
+      }
+    ],
+    "source_file": "StudentsController.cs"
+  }
+]
