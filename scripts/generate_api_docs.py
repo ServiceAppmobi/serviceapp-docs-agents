@@ -54,7 +54,8 @@ def parse_file(path: Path):
             if not verb_attrs and not route_attrs:
                 continue
             verb = next((v for k, v in VERBS.items() if verb_attrs and verb_attrs[-1].group("name").lower() == k.lower()), "UNSPECIFIED")
-            route = route_attrs[-1].group("args").strip().strip('"') if route_attrs and route_attrs[-1].group("args") else ""
+            route_attr = route_attrs[-1] if route_attrs else (verb_attrs[-1] if verb_attrs else None)
+            route = route_attr.group("args").strip().strip('"') if route_attr and route_attr.group("args") else ""
             full_route = "/".join(x.strip("/") for x in (prefix, route) if x) or f"api/{{controller}}/{m.group('name')}/{{id}}"
             summary_match = re.search(r"<summary>(.*?)</summary>", block, re.S)
             summary = clean_xml(summary_match.group(1)) if summary_match else "No XML summary found."
