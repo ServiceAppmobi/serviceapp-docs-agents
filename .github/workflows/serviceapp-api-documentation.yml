@@ -1,0 +1,48 @@
+name: ServiceApp API Documentation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 5 * * 1'
+  push:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/serviceapp-api-documentation.yml'
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs agent repository
+        uses: actions/checkout@v4
+      - name: Check backend access token
+        env:
+          TOKEN: ${{ secrets.SERVICEAPP_BACKEND_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "Required secret missing: SERVICEAPP_BACKEND_REPO_TOKEN (read access to ServiceAppmobi/ServiceApp-Backend)."
+            exit 1
+          fi
+      - name: Checkout private backend source
+        uses: actions/checkout@v4
+        with:
+          repository: ServiceAppmobi/ServiceApp-Backend
+          token: ${{ secrets.SERVICEAPP_BACKEND_REPO_TOKEN }}
+          path: backend-source
+          persist-credentials: false
+      - name: Generate API documentation
+        run: python3 scripts/generate_api_docs.py --source backend-source --output docs
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Commit docs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/api-reference.md docs/controller-inventory.json
+          if git diff --cached --quiet; then
+            echo "No documentation changes."
+          else
+            git commit -m "docs: refresh generated ServiceApp API documentation"
+            git push
+          fi
