@@ -3,11 +3,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '20 5 * * 1'
-  push:
-    paths:
-      - 'scripts/**'
-      - 'tests/**'
-      - '.github/workflows/serviceapp-api-documentation.yml'
 permissions:
   contents: write
 jobs:
