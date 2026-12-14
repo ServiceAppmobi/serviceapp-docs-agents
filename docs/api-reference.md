@@ -2,7 +2,7 @@
 
 Generated automatically from backend C# source. Static analysis only; validate routes and behavior against the running service.
 
-**Actions discovered:** 111
+**Actions discovered:** 132
 
 ## AccountController · AddUserToStripe
 
@@ -1671,6 +1671,415 @@ public HttpResponseMessage GetParkings()
 | Name | Declaration | Description |
 |---|---|---|
 | *(none detected)* | | |
+
+---
+
+## ReceptionistController · CancelSubscription
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/billing/cancel  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult CancelSubscription(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · CreateCheckout
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/billing/checkout  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult CreateCheckout(string tenantId, [FromBody] ReceptionistCheckoutRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistCheckoutRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · CreateLiveToken
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/live-token  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public async Task<IHttpActionResult> CreateLiveToken(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · CreatePix
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/billing/pix  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult CreatePix(string tenantId, [FromBody] ReceptionistPixRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistPixRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · GetForwarding
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/forwarding  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult GetForwarding(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · GetGoogleCalendarUrl
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/calendar/google/url  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult GetGoogleCalendarUrl(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · GetTenant
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult GetTenant(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · GetUsage
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/billing/usage  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult GetUsage(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · ListBookings
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/bookings  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult ListBookings(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · ListCalls
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/calls  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult ListCalls(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · ListPlans
+
+**HTTP:** GET  
+**Route:** api/billing/plans  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult ListPlans()
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| *(none detected)* | | |
+
+---
+
+## ReceptionistController · ListVoices
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/voices  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult ListVoices(string tenantId)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · ProvisionTenant
+
+**HTTP:** POST  
+**Route:** api/tenants/provision  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult ProvisionTenant([FromBody] ReceptionistProvisionRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| req | [FromBody] ReceptionistProvisionRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · RegisterPushToken
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/push-token  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult RegisterPushToken(string tenantId, [FromBody] ReceptionistPushTokenRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistPushTokenRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · SaveConfig
+
+**HTTP:** PUT  
+**Route:** api/tenants/{tenantId}/config  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult SaveConfig(string tenantId, [FromBody] ReceptionistConfigDto config)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| config | [FromBody] ReceptionistConfigDto config | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · SubscribeNative
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/billing/subscribe-native  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult SubscribeNative(string tenantId, [FromBody] ReceptionistCheckoutRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistCheckoutRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · TwilioIncomingVoice
+
+**HTTP:** GET  
+**Route:** api/receptionist/twilio/voice  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public HttpResponseMessage TwilioIncomingVoice()
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| *(none detected)* | | |
+
+---
+
+## ReceptionistController · UpdateCallStatus
+
+**HTTP:** PATCH  
+**Route:** api/tenants/{tenantId}/calls/{callId}  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult UpdateCallStatus(string tenantId, string callId, [FromBody] ReceptionistUpdateCallStatusRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| callId | string callId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistUpdateCallStatusRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · VerifyForwarding
+
+**HTTP:** GET  
+**Route:** api/tenants/{tenantId}/forwarding/verify  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult VerifyForwarding(string tenantId, [FromUri] string since = null)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| since | [FromUri] string since = null | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · VerifyPayment
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/billing/verify  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult VerifyPayment(string tenantId, [FromBody] ReceptionistVerifyPaymentRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistVerifyPaymentRequest req | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · VoicePreview
+
+**HTTP:** POST  
+**Route:** api/tenants/{tenantId}/voice-preview  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public async Task<HttpResponseMessage> VoicePreview(string tenantId, [FromBody] ReceptionistVoicePreviewRequest req)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| tenantId | string tenantId | Description not present in XML comments. |
+| req | [FromBody] ReceptionistVoicePreviewRequest req | Description not present in XML comments. |
 
 ---
 

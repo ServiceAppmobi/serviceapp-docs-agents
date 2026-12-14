@@ -1279,6 +1279,380 @@
     "source_file": "RealEstateController.cs"
   },
   {
+    "controller": "ReceptionistController",
+    "action": "CancelSubscription",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/billing/cancel",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult CancelSubscription(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "CreateCheckout",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/billing/checkout",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult CreateCheckout(string tenantId, [FromBody] ReceptionistCheckoutRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistCheckoutRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "CreateLiveToken",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/live-token",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<IHttpActionResult> CreateLiveToken(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "CreatePix",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/billing/pix",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult CreatePix(string tenantId, [FromBody] ReceptionistPixRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistPixRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "GetForwarding",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/forwarding",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult GetForwarding(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "GetGoogleCalendarUrl",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/calendar/google/url",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult GetGoogleCalendarUrl(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "GetTenant",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult GetTenant(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "GetUsage",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/billing/usage",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult GetUsage(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "ListBookings",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/bookings",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult ListBookings(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "ListCalls",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/calls",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult ListCalls(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "ListPlans",
+    "http_method": "GET",
+    "route": "api/billing/plans",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult ListPlans()",
+    "parameters": [],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "ListVoices",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/voices",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult ListVoices(string tenantId)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "ProvisionTenant",
+    "http_method": "POST",
+    "route": "api/tenants/provision",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult ProvisionTenant([FromBody] ReceptionistProvisionRequest req)",
+    "parameters": [
+      {
+        "declaration": "[FromBody] ReceptionistProvisionRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "RegisterPushToken",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/push-token",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult RegisterPushToken(string tenantId, [FromBody] ReceptionistPushTokenRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistPushTokenRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "SaveConfig",
+    "http_method": "PUT",
+    "route": "api/tenants/{tenantId}/config",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult SaveConfig(string tenantId, [FromBody] ReceptionistConfigDto config)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistConfigDto config",
+        "name": "config",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "SubscribeNative",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/billing/subscribe-native",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult SubscribeNative(string tenantId, [FromBody] ReceptionistCheckoutRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistCheckoutRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "TwilioIncomingVoice",
+    "http_method": "GET",
+    "route": "api/receptionist/twilio/voice",
+    "summary": "No XML summary found.",
+    "signature": "public HttpResponseMessage TwilioIncomingVoice()",
+    "parameters": [],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "UpdateCallStatus",
+    "http_method": "PATCH",
+    "route": "api/tenants/{tenantId}/calls/{callId}",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult UpdateCallStatus(string tenantId, string callId, [FromBody] ReceptionistUpdateCallStatusRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "string callId",
+        "name": "callId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistUpdateCallStatusRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "VerifyForwarding",
+    "http_method": "GET",
+    "route": "api/tenants/{tenantId}/forwarding/verify",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult VerifyForwarding(string tenantId, [FromUri] string since = null)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromUri] string since = null",
+        "name": "since",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "VerifyPayment",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/billing/verify",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult VerifyPayment(string tenantId, [FromBody] ReceptionistVerifyPaymentRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistVerifyPaymentRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "VoicePreview",
+    "http_method": "POST",
+    "route": "api/tenants/{tenantId}/voice-preview",
+    "summary": "No XML summary found.",
+    "signature": "public async Task<HttpResponseMessage> VoicePreview(string tenantId, [FromBody] ReceptionistVoicePreviewRequest req)",
+    "parameters": [
+      {
+        "declaration": "string tenantId",
+        "name": "tenantId",
+        "description": "Description not present in XML comments."
+      },
+      {
+        "declaration": "[FromBody] ReceptionistVoicePreviewRequest req",
+        "name": "req",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
     "controller": "RegisterController",
     "action": "AccountVerification",
     "http_method": "POST",
