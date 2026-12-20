@@ -5,12 +5,16 @@ on:
     - cron: '20 5 * * 1'
 permissions:
   contents: write
+concurrency:
+  group: serviceapp-api-documentation
+  cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout docs agent repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Check backend access token
         env:
           TOKEN: ${{ secrets.SERVICEAPP_BACKEND_REPO_TOKEN }}
