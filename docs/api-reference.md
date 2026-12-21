@@ -2,7 +2,7 @@
 
 Generated automatically from backend C# source. Static analysis only; validate routes and behavior against the running service.
 
-**Actions discovered:** 132
+**Actions discovered:** 140
 
 ## AccountController · AddUserToStripe
 
@@ -1446,6 +1446,63 @@ public IHttpActionResult UsePaymentIntent(string paymentIntentId)
 
 ---
 
+## PresupuestoController · CancelPayment
+
+**HTTP:** POST  
+**Route:** api/Presupuesto/CancelPayment  
+**Source:** PresupuestoController.cs
+
+/// Cancel a not-yet-paid Presupuesto payment (apps abandoning /// PaymentSheet). Body: { paymentIntentId }. A succeeded /// intent is reported as paid and is never cancelled/refunded. ///
+
+### Signature
+
+public IHttpActionResult CancelPayment(PresupuestoConfirmPaymentRequest request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | PresupuestoConfirmPaymentRequest request | Description not present in XML comments. |
+
+---
+
+## PresupuestoController · ConfirmPayment
+
+**HTTP:** POST  
+**Route:** api/Presupuesto/ConfirmPayment  
+**Source:** PresupuestoController.cs
+
+/// Confirm a Presupuesto payment after PaymentSheet completes. /// Body: { paymentIntentId, plan?, documentCount?, country?, /// companyEmail?, clientEmail?, documentNumber? }. /// Only a succeeded PaymentIntent bound by metadata to this /// provider, at the server price, returns 200 paid=true with /// the entitlement the apps use to release/send the document. /// Idempotent: confirming the same paid intent again returns /// the same paid entitlement. A not-yet-paid intent returns /// 402 paid=false, because the apps treat 2xx as paid. ///
+
+### Signature
+
+public IHttpActionResult ConfirmPayment(PresupuestoConfirmPaymentRequest request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | PresupuestoConfirmPaymentRequest request | Description not present in XML comments. |
+
+---
+
+## PresupuestoController · CreatePaymentIntent
+
+**HTTP:** POST  
+**Route:** api/Presupuesto/CreatePaymentIntent  
+**Source:** PresupuestoController.cs
+
+/// Create a Stripe card PaymentIntent for a Presupuesto plan. /// Body: { plan: "INICIO"|"COMPLETO", documentCount?, country?, /// companyEmail, clientEmail, documentNumber?, trade? }. /// The amount/currency come from the server price catalogue or /// the matching docs.serviceapp.mobi Stripe Price, never from /// the client. Returns the PaymentSheet fields: /// { clientSecret, paymentIntentId, customerId, /// ephemeralKeySecret, publishableKey, amountMinor, currency, /// plan, documentCount, countryCode, productId, priceId }. ///
+
+### Signature
+
+public IHttpActionResult CreatePaymentIntent(PresupuestoCreatePaymentIntentRequest request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | PresupuestoCreatePaymentIntentRequest request | Description not present in XML comments. |
+
+---
+
 ## ProviderController · AcceptOrder
 
 **HTTP:** POST  
@@ -1462,6 +1519,63 @@ public IHttpActionResult AcceptOrder(OrderRequestBase request)
 | Name | Declaration | Description |
 |---|---|---|
 | request | OrderRequestBase request | Description not present in XML comments. |
+
+---
+
+## ProviderController · AcceptanceCheckout
+
+**HTTP:** POST  
+**Route:** api/Provider/AcceptanceCheckout  
+**Source:** ProviderController.cs
+
+/// Start accepting an order (iOS/Android acceptance checkout). /// Already accepted or no acceptance fee: the order is accepted /// immediately. Fee required: a Stripe card PaymentIntent is created /// and returned; the order is NOT accepted until VerifyAcceptance /// confirms the payment. For BRL the apps may instead pay by PIX via /// POST /api/PixPayment/AcceptancePix. ///
+
+### Signature
+
+public IHttpActionResult AcceptanceCheckout(OrderRequestBase request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | OrderRequestBase request | Description not present in XML comments. |
+
+---
+
+## ProviderController · AcceptancePix
+
+**HTTP:** POST  
+**Route:** api/PixPayment/AcceptancePix  
+**Source:** ProviderController.cs
+
+/// Create a PIX payment for the acceptance fee (Brazil/BRL only). /// Returns the PIX copy-paste code; the apps then poll /// VerifyAcceptance with the original card acceptanceId, which also /// finds this succeeded PIX intent. The order is not accepted here. ///
+
+### Signature
+
+public IHttpActionResult AcceptancePix(AcceptancePixRequest request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | AcceptancePixRequest request | Description not present in XML comments. |
+
+---
+
+## ProviderController · CancelAcceptance
+
+**HTTP:** POST  
+**Route:** api/Provider/CancelAcceptance  
+**Source:** ProviderController.cs
+
+/// Cancel a not-yet-paid acceptance payment. Never un-accepts an /// order that was already accepted. ///
+
+### Signature
+
+public IHttpActionResult CancelAcceptance(AcceptanceVerifyRequest request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | AcceptanceVerifyRequest request | Description not present in XML comments. |
 
 ---
 
@@ -1595,6 +1709,25 @@ public IHttpActionResult RejectOrder(OrderRequestBase request)
 | Name | Declaration | Description |
 |---|---|---|
 | request | OrderRequestBase request | Description not present in XML comments. |
+
+---
+
+## ProviderController · VerifyAcceptance
+
+**HTTP:** POST  
+**Route:** api/Provider/VerifyAcceptance  
+**Source:** ProviderController.cs
+
+/// Confirm an acceptance payment. The order is accepted only when /// Stripe confirms the acceptance fee was truly paid (card intent, or /// the matching PIX intent for PIX payments). A pending payment /// returns 402 with status "pending" and paid=false, because the /// apps treat a 2xx verify response as paid/accepted. ///
+
+### Signature
+
+public IHttpActionResult VerifyAcceptance(AcceptanceVerifyRequest request)
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| request | AcceptanceVerifyRequest request | Description not present in XML comments. |
 
 ---
 
@@ -1876,12 +2009,12 @@ No XML summary found.
 
 ### Signature
 
-public IHttpActionResult ListPlans()
+public IHttpActionResult ListPlans([FromUri] string country = null)
 
 ### Parameters
 | Name | Declaration | Description |
 |---|---|---|
-| *(none detected)* | | |
+| country | [FromUri] string country = null | Description not present in XML comments. |
 
 ---
 
@@ -1960,6 +2093,25 @@ public IHttpActionResult SaveConfig(string tenantId, [FromBody] ReceptionistConf
 |---|---|---|
 | tenantId | string tenantId | Description not present in XML comments. |
 | config | [FromBody] ReceptionistConfigDto config | Description not present in XML comments. |
+
+---
+
+## ReceptionistController · StripeWebhook
+
+**HTTP:** POST  
+**Route:** api/billing/stripe-webhook  
+**Source:** ReceptionistController.cs
+
+No XML summary found.
+
+### Signature
+
+public IHttpActionResult StripeWebhook()
+
+### Parameters
+| Name | Declaration | Description |
+|---|---|---|
+| *(none detected)* | | |
 
 ---
 
@@ -2089,7 +2241,7 @@ public async Task<HttpResponseMessage> VoicePreview(string tenantId, [FromBody] 
 **Route:** api/{controller}/AccountVerification/{id}  
 **Source:** RegisterController.cs
 
-/// Weryfikacja drogą SMS konto do rejestracji ///
+/// Weryfikacja konta do rejestracji: WhatsApp (szablon authentication) jako pierwszy kanał, SMS jako fallback ///
 
 ### Signature
 

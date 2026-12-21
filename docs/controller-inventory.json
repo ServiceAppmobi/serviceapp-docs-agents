@@ -1129,6 +1129,54 @@
     "source_file": "PaymentController.cs"
   },
   {
+    "controller": "PresupuestoController",
+    "action": "CancelPayment",
+    "http_method": "POST",
+    "route": "api/Presupuesto/CancelPayment",
+    "summary": "/// Cancel a not-yet-paid Presupuesto payment (apps abandoning /// PaymentSheet). Body: { paymentIntentId }. A succeeded /// intent is reported as paid and is never cancelled/refunded. ///",
+    "signature": "public IHttpActionResult CancelPayment(PresupuestoConfirmPaymentRequest request)",
+    "parameters": [
+      {
+        "declaration": "PresupuestoConfirmPaymentRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "PresupuestoController.cs"
+  },
+  {
+    "controller": "PresupuestoController",
+    "action": "ConfirmPayment",
+    "http_method": "POST",
+    "route": "api/Presupuesto/ConfirmPayment",
+    "summary": "/// Confirm a Presupuesto payment after PaymentSheet completes. /// Body: { paymentIntentId, plan?, documentCount?, country?, /// companyEmail?, clientEmail?, documentNumber? }. /// Only a succeeded PaymentIntent bound by metadata to this /// provider, at the server price, returns 200 paid=true with /// the entitlement the apps use to release/send the document. /// Idempotent: confirming the same paid intent again returns /// the same paid entitlement. A not-yet-paid intent returns /// 402 paid=false, because the apps treat 2xx as paid. ///",
+    "signature": "public IHttpActionResult ConfirmPayment(PresupuestoConfirmPaymentRequest request)",
+    "parameters": [
+      {
+        "declaration": "PresupuestoConfirmPaymentRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "PresupuestoController.cs"
+  },
+  {
+    "controller": "PresupuestoController",
+    "action": "CreatePaymentIntent",
+    "http_method": "POST",
+    "route": "api/Presupuesto/CreatePaymentIntent",
+    "summary": "/// Create a Stripe card PaymentIntent for a Presupuesto plan. /// Body: { plan: \"INICIO\"|\"COMPLETO\", documentCount?, country?, /// companyEmail, clientEmail, documentNumber?, trade? }. /// The amount/currency come from the server price catalogue or /// the matching docs.serviceapp.mobi Stripe Price, never from /// the client. Returns the PaymentSheet fields: /// { clientSecret, paymentIntentId, customerId, /// ephemeralKeySecret, publishableKey, amountMinor, currency, /// plan, documentCount, countryCode, productId, priceId }. ///",
+    "signature": "public IHttpActionResult CreatePaymentIntent(PresupuestoCreatePaymentIntentRequest request)",
+    "parameters": [
+      {
+        "declaration": "PresupuestoCreatePaymentIntentRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "PresupuestoController.cs"
+  },
+  {
     "controller": "ProviderController",
     "action": "AcceptOrder",
     "http_method": "POST",
@@ -1138,6 +1186,54 @@
     "parameters": [
       {
         "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "AcceptanceCheckout",
+    "http_method": "POST",
+    "route": "api/Provider/AcceptanceCheckout",
+    "summary": "/// Start accepting an order (iOS/Android acceptance checkout). /// Already accepted or no acceptance fee: the order is accepted /// immediately. Fee required: a Stripe card PaymentIntent is created /// and returned; the order is NOT accepted until VerifyAcceptance /// confirms the payment. For BRL the apps may instead pay by PIX via /// POST /api/PixPayment/AcceptancePix. ///",
+    "signature": "public IHttpActionResult AcceptanceCheckout(OrderRequestBase request)",
+    "parameters": [
+      {
+        "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "AcceptancePix",
+    "http_method": "POST",
+    "route": "api/PixPayment/AcceptancePix",
+    "summary": "/// Create a PIX payment for the acceptance fee (Brazil/BRL only). /// Returns the PIX copy-paste code; the apps then poll /// VerifyAcceptance with the original card acceptanceId, which also /// finds this succeeded PIX intent. The order is not accepted here. ///",
+    "signature": "public IHttpActionResult AcceptancePix(AcceptancePixRequest request)",
+    "parameters": [
+      {
+        "declaration": "AcceptancePixRequest request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "CancelAcceptance",
+    "http_method": "POST",
+    "route": "api/Provider/CancelAcceptance",
+    "summary": "/// Cancel a not-yet-paid acceptance payment. Never un-accepts an /// order that was already accepted. ///",
+    "signature": "public IHttpActionResult CancelAcceptance(AcceptanceVerifyRequest request)",
+    "parameters": [
+      {
+        "declaration": "AcceptanceVerifyRequest request",
         "name": "request",
         "description": "Description not present in XML comments."
       }
@@ -1232,6 +1328,22 @@
     "parameters": [
       {
         "declaration": "OrderRequestBase request",
+        "name": "request",
+        "description": "Description not present in XML comments."
+      }
+    ],
+    "source_file": "ProviderController.cs"
+  },
+  {
+    "controller": "ProviderController",
+    "action": "VerifyAcceptance",
+    "http_method": "POST",
+    "route": "api/Provider/VerifyAcceptance",
+    "summary": "/// Confirm an acceptance payment. The order is accepted only when /// Stripe confirms the acceptance fee was truly paid (card intent, or /// the matching PIX intent for PIX payments). A pending payment /// returns 402 with status \"pending\" and paid=false, because the /// apps treat a 2xx verify response as paid/accepted. ///",
+    "signature": "public IHttpActionResult VerifyAcceptance(AcceptanceVerifyRequest request)",
+    "parameters": [
+      {
+        "declaration": "AcceptanceVerifyRequest request",
         "name": "request",
         "description": "Description not present in XML comments."
       }
@@ -1454,8 +1566,14 @@
     "http_method": "GET",
     "route": "api/billing/plans",
     "summary": "No XML summary found.",
-    "signature": "public IHttpActionResult ListPlans()",
-    "parameters": [],
+    "signature": "public IHttpActionResult ListPlans([FromUri] string country = null)",
+    "parameters": [
+      {
+        "declaration": "[FromUri] string country = null",
+        "name": "country",
+        "description": "Description not present in XML comments."
+      }
+    ],
     "source_file": "ReceptionistController.cs"
   },
   {
@@ -1530,6 +1648,16 @@
         "description": "Description not present in XML comments."
       }
     ],
+    "source_file": "ReceptionistController.cs"
+  },
+  {
+    "controller": "ReceptionistController",
+    "action": "StripeWebhook",
+    "http_method": "POST",
+    "route": "api/billing/stripe-webhook",
+    "summary": "No XML summary found.",
+    "signature": "public IHttpActionResult StripeWebhook()",
+    "parameters": [],
     "source_file": "ReceptionistController.cs"
   },
   {
@@ -1657,7 +1785,7 @@
     "action": "AccountVerification",
     "http_method": "POST",
     "route": "api/{controller}/AccountVerification/{id}",
-    "summary": "/// Weryfikacja drogą SMS konto do rejestracji ///",
+    "summary": "/// Weryfikacja konta do rejestracji: WhatsApp (szablon authentication) jako pierwszy kanał, SMS jako fallback ///",
     "signature": "public IHttpActionResult AccountVerification(SMSVerification request)",
     "parameters": [
       {
